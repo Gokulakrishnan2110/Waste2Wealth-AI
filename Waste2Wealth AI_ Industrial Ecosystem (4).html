@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Waste2Wealth AI: Industrial Ecosystem</title>
+<style>
+:root{--bg:#f3f7f4;--card:#fff;--tx:#12301f;--mu:#587063;--ac:#1d8a4b;--ac2:#e2f2e8;--bl:#1b6fb5;--bl2:#e2eef9;--bd:#d3e2d8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1912;--card:#15261c;--tx:#e5f2ea;--mu:#91a99a;--ac:#4cc983;--ac2:#1c3828;--bl:#6bb2ee;--bl2:#173048;--bd:#254331;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1912;--card:#15261c;--tx:#e5f2ea;--mu:#91a99a;--ac:#4cc983;--ac2:#1c3828;--bl:#6bb2ee;--bl2:#173048;--bd:#254331;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:600px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:25px;margin:0 0 4px}h1 span{color:var(--ac)}
+.sub{color:var(--mu);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+label{display:block;font-weight:600;margin:0 0 8px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 13px;font-size:14px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+.row{display:flex;justify-content:space-between;color:var(--mu);font-size:13px}
+.go{width:100%;background:var(--ac);color:#fff;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.k{background:var(--ac2);border-radius:14px;padding:12px}.k b{display:block;font-size:21px;color:var(--ac)}.k small{color:var(--mu)}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:14px}
+.n{border-radius:10px;padding:5px 10px;font-weight:600}.n.a{background:var(--ac2);color:var(--ac)}.n.b{background:var(--bl2);color:var(--bl)}
+.ar{color:var(--mu)}
+.m{margin:2px 0 8px;color:var(--mu);font-size:14px}
+.bar{height:8px;border-radius:6px;background:var(--ac2);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.sdg{display:flex;gap:10px;margin-bottom:14px}
+.sdg div{flex:1;border-radius:14px;padding:12px;color:#fff;font-size:13px}
+.s9{background:#c85a1a}.s12{background:#9a6a12}
+.sdg b{display:block;font-size:15px}
+h3{margin:0 0 8px;font-size:17px}
+.tip{font-size:13px;color:var(--mu)}
+#chat{max-height:340px;overflow-y:auto;margin-bottom:10px}
+.msg{padding:10px 12px;border-radius:12px;margin-bottom:8px;white-space:pre-wrap;font-size:15px}
+.msg.u{background:var(--bl2);margin-left:24px}.msg.a{background:var(--ac2);margin-right:24px}
+.ask{display:flex;gap:8px}.ask input{flex:1;min-width:0;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:12px;font-size:16px}
+.ask button{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:0 16px;font-weight:600;font-size:15px}
+.ask button:disabled{opacity:.5}
+.pm input,.pm textarea{width:100%;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:11px;font:inherit;font-size:15px;margin-bottom:10px}
+.pc{border:1px solid var(--bd);border-radius:14px;padding:12px;margin-top:10px}
+.pc h4{margin:0 0 4px;font-size:16px}.pc p{margin:4px 0;font-size:14px;color:var(--mu)}
+.sm{background:var(--bl2);color:var(--bl);border:0;border-radius:10px;padding:8px 12px;font-weight:600;font-size:14px;margin-top:6px}
+.dr{white-space:pre-wrap;background:var(--bl2);border-radius:12px;padding:10px;margin-top:8px;font-size:14px}
+</style></head><body><main>
+<h1>♻️ Waste<span>2</span>Wealth AI</h1>
+<p class="sub">An industrial ecosystem matcher where one industry's waste becomes another industry's resource.</p>
+<div class="card">
+<label>1. Your industry</label><div class="chips" id="ind"></div>
+<label>2. Waste you produce: <span id="tn">100</span> tons/month</label>
+<input type="range" id="t" min="5" max="1000" step="5" value="100">
+<div class="row"><span>5 t</span><span>1,000 t</span></div>
+<label style="margin-top:12px">Your price per ton (₹, optional)</label><input id="up" type="number" min="0" placeholder="e.g. 1500" style="width:100%;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:11px;font:inherit;font-size:15px">
+<button class="go" id="go" style="margin-top:14px">Match my waste</button>
+</div>
+<div id="out"></div>
+<div class="card pm" id="pm" hidden><h3>🤝 AI Partner Matching</h3>
+<div class="m">Uses your industry and tonnage above. Add details for sharper matches.</div>
+<textarea id="pd" rows="2" placeholder="Waste details (e.g. dry fly ash, low moisture, certified quality)"></textarea>
+<input id="pl" placeholder="Your region or city (optional)">
+<button class="go" id="pgo">Find best partners</button><div id="pout"></div></div>
+<div class="card pm" id="rv" hidden><h3>🔎 Reverse Resource Search</h3>
+<div class="m">Need a raw material or fuel? The AI finds industries whose waste could supply it.</div>
+<input id="rn" placeholder="What do you need? (e.g. low-cost fuel for a brick kiln)">
+<button class="go" id="rgo">Find suppliers</button><div id="rout"></div></div>
+<div class="card pm" id="bd"><h3>📍 Buyer Directory</h3>
+<div class="m">The AI suggests buyer types but can’t verify real addresses. Use the Maps links to find them, then save confirmed buyers here.</div>
+<input id="bn" placeholder="Buyer name"><input id="ba" placeholder="Buyer address"><input id="bc" placeholder="Contact person (optional)"><input id="bp" type="tel" placeholder="Phone number"><input id="be" type="email" placeholder="Email (optional)"><input id="bw" placeholder="Website (optional)">
+<button class="go" id="bad">Save buyer</button><div id="bl"></div></div>
+<div class="card pm" id="sd"><h3>🏭 Supplier Directory</h3>
+<div class="m">Companies that can supply the resources you need. Save only verified details.</div>
+<input id="sn" placeholder="Supplier name"><input id="sa" placeholder="Supplier address"><input id="sc" placeholder="Contact person (optional)"><input id="sph" type="tel" placeholder="Phone number"><input id="se" type="email" placeholder="Email (optional)"><input id="sw" placeholder="Website (optional)">
+<button class="go" id="sad">Save supplier</button><div id="sl"></div></div>
+<div class="card" id="rp" hidden><h3>📄 Report</h3>
+<div class="m">Download a summary of your matches, partners and SDG impact.</div>
+<button class="go" id="rpb">Download report</button><div class="tip" id="rps"></div></div>
+<div class="card" id="adv" hidden><h3>🤖 Live AI Advisor</h3>
+<div class="m">Ask about partners, pricing, regulations or how to pitch your waste. It knows your industry and volume.</div>
+<div class="chips" id="sug"></div><div id="chat"></div>
+<div class="ask"><input id="q" placeholder="Ask the advisor…" autocomplete="off"><button id="send">Send</button></div></div>
+<p class="tip">Matches use a built-in knowledge base of typical industrial symbiosis pathways. Prices and emission factors are rough averages and vary by region, so verify with local buyers.</p>
+</main>
+<script>
+// industry: [emoji, [waste, [[consumer, product, $/t, tCO2e avoided/t, fit%], ...]], ...]]
+const D={
+"Steel":["🏭",[["Blast furnace slag",[["Cement plants","Slag cement",25,.8,95],["Road builders","Road base aggregate",12,.3,80]]],["Mill scale",[["Pigment & foundry","Iron oxide feedstock",60,.5,70]]]]],
+"Power plant":["⚡",[["Fly ash",[["Cement & brick makers","Blended cement, bricks",20,.7,95],["Mines","Backfill material",8,.1,65]]],["FGD gypsum",[["Wallboard makers","Gypsum board",15,.2,90]]]]],
+"Food processing":["🍎",[["Peels & pulp",[["Feed mills","Animal feed",40,.4,90],["Biogas plants","Biogas and digestate",25,.3,80],["Fertiliser makers","Organic compost",18,.2,70]]]]],
+"Textile":["🧵",[["Cotton scraps",[["Paper mills","Specialty pulp",90,.8,85],["Insulation makers","Acoustic insulation",120,.6,80]]]]],
+"Plastics":["🧴",[["Offcuts & rejects",[["Recyclers","Regrind pellets",300,1.5,95],["Filament makers","3D print filament",700,1.8,75]]]]],
+"Paper mill":["📄",[["Pulp sludge",[["Cement kilns","Alternative fuel",15,.3,80],["Brick makers","Lightweight bricks",10,.2,70],["Composters","Soil conditioner",12,.2,65]]]]],
+"Sugar mill":["🌾",[["Bagasse",[["Biomass power","Electricity and steam",30,.9,95],["Packaging makers","Moulded tableware",55,.7,80]]],["Molasses",[["Distilleries","Ethanol",150,1,95]]]]],
+"Electronics":["🔌",[["E-waste scrap",[["Metal refiners","Copper, gold, tin",1500,3,90],["Component resellers","Refurbished parts",800,2,65]]]]],
+"Wood & furniture":["🪵",[["Sawdust & offcuts",[["Briquette makers","Biofuel briquettes",40,.8,90],["Panel makers","Particle board",35,.5,85]]]]],
+"Chemicals":["🧪",[["Spent solvents",[["Solvent recyclers","Recovered solvent",200,1.2,90],["Cement kilns","Alternative fuel",30,.5,70]]]]],
+"Cement":["🧱",[["Kiln dust",[["Brick makers","Lightweight bricks",15,.2,80],["Road builders","Stabilised road base",10,.3,75]]],["Waste heat",[["Power plant","Electricity from heat",20,.4,60]]]]],
+"Tannery & leather":["🧥",[["Leather trimmings",[["Gelatin makers","Gelatin & collagen",120,.6,75],["Fertiliser makers","Organic fertiliser",25,.3,80]]],["Chrome shavings",[["Chrome recyclers","Recovered chromium",60,.8,65]]]]],
+"Automobile":["🚗",[["Metal swarf",[["Foundries","Recycled metal ingots",350,1.5,90]]],["Used rubber & plastic",[["Rubber recyclers","Crumb rubber",120,.9,80]]]]],
+"Pharmaceutical":["💊",[["Solvent waste",[["Solvent recyclers","Recovered solvent",180,1.1,85],["Cement kilns","Alternative fuel",30,.5,70]]],["Expired packaging",[["Plastics recyclers","Regrind pellets",250,1.2,80]]]]],
+"Dairy":["🥛",[["Whey",[["Animal feed makers","Feed supplement",60,.4,85],["Biogas plants","Biogas",30,.3,80]]],["Sludge",[["Composters","Soil conditioner",12,.2,70]]]]],
+"Rice mill":["🍚",[["Rice husk",[["Boiler operators","Biomass fuel",35,.9,90],["Brick makers","Husk ash bricks",15,.3,75]]],["Bran",[["Feed mills","Animal feed",45,.4,85]]]]],
+"Coconut processing":["🥥",[["Coir pith",[["Growing media makers","Cocopeat",50,.4,85],["Mushroom farms","Substrate",30,.3,75]]],["Shells",[["Activated carbon makers","Activated carbon",150,.7,80]]]]],
+"Foundry & aluminium":["⚙️",[["Dross & slag",[["Smelters","Recovered aluminium",400,1.8,90],["Refractory makers","Refractory filler",40,.4,70]]]]],
+"Ceramics & tiles":["🧩",[["Broken tiles & kiln waste",[["Road builders","Aggregate",8,.2,75],["Concrete makers","Recycled aggregate",10,.3,80]]]]],
+"Poultry & meat":["🍗",[["Feathers & offal",[["Feed mills","Protein meal",70,.5,85],["Biogas plants","Biogas",30,.4,80]]],["Blood & bone",[["Fertiliser makers","Bone meal fertiliser",45,.3,75]]]]],
+"Edible oil":["🛢️",[["Oil cake",[["Feed mills","Cattle feed",55,.4,85]]],["Used cooking oil",[["Biodiesel makers","Biodiesel feedstock",250,1,88]]]]],
+"Printing":["🖨️",[["Paper trimmings",[["Paper mills","Recycled pulp",80,.7,85],["Packaging makers","Board",60,.5,75]]],["Ink & toner cartridges",[["Refillers","Refilled cartridges",300,.5,70]]]]],
+"Hotels & restaurants":["🏨",[["Food waste",[["Biogas plants","Biogas",30,.3,85],["Composters","Compost",18,.2,80]]],["Used cooking oil",[["Biodiesel makers","Biodiesel feedstock",250,1,85]]]]],
+"Mining & quarry":["⛏️",[["Overburden & fines",[["Cement plants","Clinker filler",12,.2,75],["Road builders","Aggregate",9,.2,85]]]]]
+};
+let cur="Steel";const FX=85;const $=id=>document.getElementById(id);
+function chips(){$("ind").innerHTML="";Object.keys(D).forEach(k=>{const c=document.createElement("button");c.className="chip"+(k===cur?" on":"");c.textContent=D[k][0]+" "+k;c.onclick=()=>{cur=k;chips()};$("ind").appendChild(c)})}
+chips();
+$("t").oninput=()=>$("tn").textContent=$("t").value;
+const f=n=>Math.round(n).toLocaleString();
+$("go").onclick=()=>{
+const t=+$("t").value,streams=D[cur][1];
+const per=t/streams.length;
+let rev=0,co2=0,rows="",n=0;
+streams.forEach(([w,cs])=>{
+const share=per/cs.length;
+cs.slice().sort((a,b)=>b[4]-a[4]).forEach(([c,p,v,e,fit])=>{
+const up=+$("up").value||0;const r=up?share*up:share*v*FX,g=share*e;rev+=r;co2+=g;n++;
+rows+=`<div class="card"><div class="flow"><span class="n a">${cur}: ${w}</span><span class="ar">→</span><span class="n b">${c}</span></div>
+<div class="m">Becomes: ${p}. About ${f(share)} t/month moves to this partner.</div>
+<div class="row"><span>AI match score</span><span>${fit}%</span></div><div class="bar"><i style="width:${fit}%"></i></div>
+<div class="m" style="margin-top:8px">+₹${f(r)}/mo · ${f(g)} t CO₂e avoided</div></div>`})});
+$("out").innerHTML=`<div class="grid">
+<div class="k"><b>₹${f(rev)}</b><small>new value per month</small></div>
+<div class="k"><b>${f(t)} t</b><small>diverted from landfill</small></div>
+<div class="k"><b>${f(co2)} t</b><small>CO₂e avoided per month</small></div>
+<div class="k"><b>${n}</b><small>partner industries matched</small></div></div>
+<div class="sdg"><div class="s9"><b>SDG 9</b>Industrial innovation and sustainable infrastructure: ${n} new industrial links.</div>
+<div class="s12"><b>SDG 12</b>Responsible production: ${f(t)} t kept in the economy.</div></div>
+<h3>Recommended waste-to-resource flows</h3>`+rows+
+`<div class="card"><h3>Next steps</h3><div class="m">1. Test your waste for composition and consistency.<br>2. Contact the top-scoring partner and request a sample trial.<br>3. Check local regulations on by-product classification.<br>4. Sign an off-take agreement and track tons and CO₂ monthly.</div></div>`;
+$("out").scrollIntoView({behavior:"smooth"});
+};
+(async()=>{
+let sample=null;try{sample=await claude.use("sample")}catch(e){}
+if(!sample){["adv","pm","rv"].forEach(i=>$(i).hidden=false);["pgo","rgo","send"].forEach(i=>$(i).disabled=true);document.querySelectorAll("#sug button").forEach(b=>b.disabled=true);["adv","pm","rv"].forEach(i=>{const n=document.createElement("p");n.className="m";n.textContent="AI features need Claude sign-in and permission. Open this page while signed in to use them.";$(i).insertBefore(n,$(i).children[1]||null)});return;}
+$("adv").hidden=false;$("pm").hidden=false;
+const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+$("rv").hidden=false;
+$("rgo").onclick=async()=>{
+const need=$("rn").value.trim();if(!need)return;
+const b=$("rgo"),o=$("rout");b.disabled=true;o.replaceChildren(mk("p","m","Searching suppliers…"));
+try{
+const r=await sample.json("You are an industrial symbiosis engine. A business needs this resource: \""+need+"\". Their industry is "+cur+". Recommend the 4 best industries whose waste or by-product could supply it, ranked by fit.\n\nReturn ONLY JSON: {\"suppliers\":[{\"name\":\"supplier industry\",\"waste\":\"the waste stream\",\"price_usd_per_t\":number,\"savings_pct\":number,\"score\":0-100 integer,\"why\":\"one sentence\",\"risk\":\"one sentence\"}]}. Values are rough estimates.",{cache:false});
+const ss=(r&&r.suppliers)||[];if(!ss.length)throw new Error("empty");
+o.replaceChildren();
+ss.forEach(s=>{const c=mk("div","pc");
+c.append(mk("h4","",s.name+": "+s.waste),mk("div","row","AI match score: "+s.score+"%"));
+const bar=mk("div","bar"),i=mk("i");i.style.width=Math.max(0,Math.min(100,s.score))+"%";bar.append(i);c.append(bar);
+c.append(mk("p","","Est. price: ~₹"+Math.round(s.price_usd_per_t*FX).toLocaleString()+"/t · ~"+Math.round(s.savings_pct)+"% cheaper than virgin material"),mk("p","","Why: "+s.why),mk("p","","Watch out: "+s.risk));
+const la=mk("a","sm","📍 Find supplier addresses on Maps");la.href="https://www.google.com/maps/search/"+encodeURIComponent(s.name+" "+($("pl").value||"near me"));la.target="_blank";la.rel="noopener";la.style.cssText="display:inline-block;text-decoration:none";c.append(la,ct(s.name,false));
+o.append(c)});
+}catch(e){o.replaceChildren(mk("p","m",e&&e.code==="not_granted"?"Access was declined.":"Search is unavailable right now. Please try again shortly."))}
+b.disabled=false};
+let dl=null;try{dl=await claude.use("downloads")}catch(e){}
+if(dl){$("rp").hidden=false;$("rpb").onclick=async()=>{
+const tx=id=>($(id).innerText||"").trim();
+const rep="# Waste2Wealth AI Report\n\nDate: "+new Date().toLocaleDateString()+"\nIndustry: "+cur+"\nWaste volume: "+$("t").value+" tons/month\n\n## Matched waste-to-resource flows\n"+(tx("out")||"Run “Match my waste” to include results.")+"\n\n## AI partner matching\n"+(tx("pout")||"Not run.")+"\n\n## Reverse resource search\n"+(tx("rout")||"Not run.")+"\n\n## Buyer directory\n"+(tx("bl")||"None saved.")+"\n\n## Supplier directory\n"+(tx("sl")||"None saved.")+"\n\n## SDG contribution\nSDG 9: industrial innovation and sustainable infrastructure.\nSDG 12: responsible consumption and production.\n\nFigures are rough estimates; verify with local buyers and regulators.\n";
+try{await dl.save({filename:"waste2wealth-report.md",data:rep});$("rps").textContent="Report saved."}catch(e){$("rps").textContent=e&&e.code==="declined"?"Download cancelled.":"Download is unavailable here."}}}
+const ct=(name,canSave=true)=>{const box=mk("div","pc");box.style.background="var(--bl2)";box.append(mk("p","","Contact details (verify before use)"),mk("p","","DEMO ONLY: sample address — 00 Sample Road, Industrial Area (placeholder, not a real company)"),mk("p","","DEMO ONLY: sample phone — +91 00000 00000 (placeholder)"),mk("p","","DEMO ONLY: sample contact person — Sample Name (placeholder)"),mk("p","","DEMO ONLY: sample email — sample@example.com (placeholder)"));
+const L=(t,u)=>{const a=mk("a","sm",t);a.href=u;a.target="_blank";a.rel="noopener";a.style.cssText="display:inline-block;text-decoration:none;margin:4px 6px 0 0";return a};
+const reg=($("pl").value||"");
+box.append(L("📍 Maps","https://www.google.com/maps/search/"+encodeURIComponent(name+" "+reg)),L("📞 Phone search","https://www.google.com/search?q="+encodeURIComponent(name+" phone number "+reg)),L("🌐 Website search","https://www.google.com/search?q="+encodeURIComponent(name+" official website")));
+const s=mk("button","sm",canSave?"Save to Buyer Directory":"Save to Supplier Directory");s.onclick=()=>{const I=canSave?{n:"bn",a:"ba",c:"bc",p:"bp",e:"be"}:{n:"sn",a:"sa",c:"sc",p:"sph",e:"se"};const vals={n:name,a:"00 Sample Road, Industrial Area (DEMO)",c:"Sample Name (DEMO)",p:"+91 00000 00000",e:"sample@example.com"};for(const k in vals){$(I[k]).value=vals[k]}$(canSave?"bd":"sd").scrollIntoView({behavior:"smooth"});$(I.n).focus()};
+box.append(s);return box};
+$("pgo").onclick=async()=>{
+const b=$("pgo"),o=$("pout");b.disabled=true;o.replaceChildren(mk("p","m","Matching partners…"));
+const ctx="Industry: "+cur+"\nMonthly waste: "+$("t").value+" tons\nDetails: "+($("pd").value||"none")+"\nRegion: "+($("pl").value||"unspecified");
+try{
+const r=await sample.json("You are an industrial symbiosis partner-matching engine. Based on this waste producer, recommend the 4 best partner industries that could use their waste as a resource, ranked by fit.\n\n"+ctx+"\n\nReturn ONLY JSON: {\"partners\":[{\"name\":\"partner industry or company type\",\"score\":0-100 integer,\"product\":\"what the waste becomes\",\"value_usd_month\":number,\"co2_avoided_t_month\":number,\"why\":\"one sentence\",\"risk\":\"one sentence\"}]}. Values are rough estimates.",{cache:false});
+const ps=(r&&r.partners)||[];if(!ps.length)throw new Error("empty");
+o.replaceChildren();
+ps.forEach(p=>{
+const c=mk("div","pc");
+c.append(mk("h4","",p.name),mk("div","row","AI match score: "+p.score+"%"));
+const bar=mk("div","bar"),i=mk("i");i.style.width=Math.max(0,Math.min(100,p.score))+"%";bar.append(i);c.append(bar);
+c.append(mk("p","","Becomes: "+p.product+" · ~₹"+Math.round(p.value_usd_month*FX).toLocaleString()+"/mo · "+Math.round(p.co2_avoided_t_month).toLocaleString()+" t CO₂e avoided"),mk("p","","Why: "+p.why),mk("p","","Watch out: "+p.risk));
+const d=mk("button","sm","Draft outreach message"),box=mk("div");
+d.onclick=async()=>{d.disabled=true;box.replaceChildren(mk("div","dr","Drafting…"));
+try{const m=await sample("Write a short, friendly outreach email (under 120 words) from a "+cur+" producer offering about "+$("t").value+" tons/month of waste to a "+p.name+" as a raw material for "+p.product+". Propose a sample trial and a call. Include a subject line. Plain text only.\n\nWaste details: "+($("pd").value||"none"),{cache:false});
+const t=mk("div","dr",m.text),cp=mk("button","sm","Copy");
+cp.onclick=async()=>{try{await navigator.clipboard.writeText(m.text);cp.textContent="Copied"}catch(e){cp.textContent="Press and hold to copy"}};
+box.replaceChildren(t,cp)}catch(e){box.replaceChildren(mk("div","dr","Could not draft the message. Please try again."))}
+d.disabled=false};
+const lk=(q)=>{const a=mk("a","sm","📍 Find buyer addresses on Maps");a.href="https://www.google.com/maps/search/"+encodeURIComponent(q+" "+($("pl").value||"near me"));a.target="_blank";a.rel="noopener";a.style.cssText="display:inline-block;text-decoration:none;margin-left:8px";return a};
+c.append(d,lk(p.name),box,ct(p.name));o.append(c)});
+}catch(e){o.replaceChildren(mk("p","m",e&&e.code==="not_granted"?"Access was declined.":"Matching is unavailable right now. Please try again shortly."))}
+b.disabled=false};
+const hist=[];let busy=false;
+["What else could my waste become?","How do I pitch a buyer?","Which permits should I check?"].forEach(s=>{const c=document.createElement("button");c.className="chip";c.textContent=s;c.onclick=()=>ask(s);$("sug").appendChild(c)});
+function add(cls,txt){const d=document.createElement("div");d.className="msg "+cls;d.textContent=txt;$("chat").appendChild(d);$("chat").scrollTop=1e9;return d}
+async function ask(text){
+text=(text||"").trim();if(!text||busy)return;busy=true;$("send").disabled=true;$("q").value="";
+add("u",text);hist.push({role:"user",content:text});
+const el=add("a","Thinking…");
+const ctx="You are Waste2Wealth AI, an industrial symbiosis advisor supporting UN SDG 9 and SDG 12: one industry's waste becomes another's resource. Give practical, concise answers (under 180 words), name specific partner industries, rough economics, risks and next steps, and say when figures are estimates. The user's industry is "+cur+" and they produce about "+$("t").value+" tons of waste per month.\n\n";
+const msgs=hist.map((m,i)=>i===0?{role:m.role,content:ctx+m.content}:m);
+try{
+const r=await sample(msgs,{cache:false,onText:({text})=>{el.textContent=text;$("chat").scrollTop=1e9}});
+el.textContent=r.text;hist.push({role:"assistant",content:r.text});
+}catch(e){el.textContent=e&&e.code==="not_granted"?"Advisor access was declined.":"The advisor is unavailable right now. Please try again shortly.";hist.pop()}
+busy=false;$("send").disabled=false;
+}
+$("send").onclick=()=>ask($("q").value);
+$("q").onkeydown=e=>{if(e.key==="Enter")ask($("q").value)};
+})();
+</script><script>
+(function(){
+const K="w2w_buyers";let L=[];
+try{L=JSON.parse(localStorage.getItem(K)||"[]")}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}if(window.w2wSync)window.w2wSync(K,L)};
+window.addEventListener('w2w:loaded',()=>{try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}draw()});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+function draw(){const o=document.getElementById("bl");o.replaceChildren();
+if(!L.length){o.append(el("p","m","No buyers saved yet."));return}
+L.forEach((b,i)=>{const c=el("div","pc");c.append(el("h4","",b.n),el("p","","Address: "+b.a));
+const ln=(lab,val,href)=>{if(!val)return;const p=el("p","",lab+": ");const a=el("a","",val);if(href){a.href=href}p.append(a);c.append(p)};
+ln("Contact person",b.c);
+ln("Phone",b.p,b.p?"tel:"+b.p.replace(/\s/g,""):"");
+ln("Email",b.e,b.e?"mailto:"+b.e:"");
+ln("Website",b.w,b.w?(/^https?:/.test(b.w)?b.w:"https://"+b.w):"");
+const m=el("a","sm","Open in Maps");m.href="https://www.google.com/maps/search/"+encodeURIComponent(b.n+" "+b.a);m.target="_blank";m.rel="noopener";m.style.cssText="display:inline-block;text-decoration:none;margin-right:8px";
+const x=el("button","sm","Remove");x.onclick=()=>{L.splice(i,1);save();draw()};const dir=el("a","sm","Directions");dir.href="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(b.n+" "+b.a);dir.target="_blank";dir.rel="noopener";dir.style.cssText="display:inline-block;text-decoration:none;margin-right:8px";
+c.append(m,dir,x);o.append(c)})}
+document.getElementById("bad").onclick=()=>{
+const v=id=>$(id).value.trim();
+const n=v("bn"),a=v("ba");
+if(!n||!a)return;L.push({n,a,c:v("bc"),p:v("bp"),e:v("be"),w:v("bw")});save();["bn","ba","bc","bp","be","bw"].forEach(i=>$(i).value="");draw()};
+draw();
+})();
+</script>
+<script>
+(function(){
+var K='w2w_suppliers';var L=[];
+try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}if(window.w2wSync)window.w2wSync(K,L)}
+window.addEventListener('w2w:loaded',function(){try{L=JSON.parse(localStorage.getItem(K)||'[]')}catch(e){}draw()});
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function g(id){return document.getElementById(id).value.trim()}
+function draw(){var o=document.getElementById('sl');o.replaceChildren();
+if(!L.length){o.append(el('p','m','No suppliers saved yet.'));return}
+L.forEach(function(s,i){var c=el('div','pc');c.append(el('h4','',s.n),el('p','','Address: '+s.a));
+function ln(lab,val,href){if(!val)return;var p=el('p','',lab+': ');var a=el('a','',val);if(href)a.href=href;p.append(a);c.append(p)}
+ln('Contact person',s.c);
+ln('Phone',s.p,s.p?'tel:'+s.p.split(' ').join(''):'');
+ln('Email',s.e,s.e?'mailto:'+s.e:'');
+ln('Website',s.w,s.w?(s.w.indexOf('http')===0?s.w:'https://'+s.w):'');
+var m=el('a','sm','Open in Maps');m.href='https://www.google.com/maps/search/'+encodeURIComponent(s.n+' '+s.a);m.target='_blank';m.rel='noopener';m.style.cssText='display:inline-block;text-decoration:none;margin-right:8px';
+var dir=el('a','sm','Directions');dir.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(s.n+' '+s.a);dir.target='_blank';dir.rel='noopener';dir.style.cssText='display:inline-block;text-decoration:none;margin-right:8px';
+var x=el('button','sm','Remove');x.onclick=function(){L.splice(i,1);save();draw()};
+c.append(m,dir,x);o.append(c)})}
+document.getElementById('sad').onclick=function(){var n=g('sn'),a=g('sa');if(!n||!a)return;
+L.push({n:n,a:a,c:g('sc'),p:g('sph'),e:g('se'),w:g('sw')});save();
+['sn','sa','sc','sph','se','sw'].forEach(function(i){document.getElementById(i).value=''});draw()};
+draw();
+})();
+</script>
+<script>
+(async function(){
+var db=null,user=null;
+try{db=await claude.use('db');user=await claude.use('user')}catch(e){}
+if(!db)return;
+var keys={w2w_buyers:'buyers',w2w_suppliers:'suppliers'};
+window.w2wSync=function(k,list){var n=keys[k];if(!n)return;db.doc('shared/'+n).set({items:list}).catch(function(){})};
+for(var k in keys){try{var snap=await db.doc('shared/'+keys[k]).get();
+if(snap.exists&&snap.data()&&Array.isArray(snap.data().items)){localStorage.setItem(k,JSON.stringify(snap.data().items))}}catch(e){}}
+window.dispatchEvent(new Event('w2w:loaded'));
+})();
+</script></body></html>
